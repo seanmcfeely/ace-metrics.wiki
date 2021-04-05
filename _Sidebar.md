@@ -1,6 +1,11 @@
   # CBInterface
   * [Home](./Home)
   * [Configuration & Setup](./Configuration)
+    * [API Access](./Configuration#api-access)
+       * [PSC API Permissions](./Configuration#psc-api-permissions)
+       * [PSC Live Response](./Configuration#psc-adding-live-response-credentials)
+    * [Multiple CB Environments?](./Configuration#carbon-black-environment-selection)
+    * [Time Zone](./Configuration#your-timezone)
   * [Functionality](./Functionality)
     * CB Product Independent
       * [Process Querying](./ProcessQuering)
