@@ -44,3 +44,6 @@
       * [Containing Device](./LiveResponse#endpoint-containment)
       * [Close LR Session](./LiveResponse#close-a-live-response-session)
     * Creating Playbooks
+    * Response to PSC Migration
+    * Any Alerts for a host?
+    * Tune a Query based PSC Watchlist
