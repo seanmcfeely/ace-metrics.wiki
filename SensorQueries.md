@@ -1,5 +1,19 @@
 ## Query Sensors (Response only)
 
+Query for Carbon Black Response Sensors.
+
+```
+$ cbinterface sq -h
+usage: cbinterface sensor-query [-h] [-nw] [-ad] sensor_query
+
+positional arguments:
+  sensor_query        the sensor query you'd like to execute
+
+optional arguments:
+  -h, --help          show this help message and exit
+  -nw, --no-warnings  Don't warn before printing large query results
+  -ad, --all-details  Print all available process info (all fields).
+```
 
 ### Example
 
