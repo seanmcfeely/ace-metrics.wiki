@@ -46,3 +46,23 @@ Sensor object - https://carbonblack.acmecomp/#/host/30182
 		NetworkAdapter(macaddr='4c:1d:96:78:fc:21', ipaddr='172.19.8.185')
 ```
 
+## Response Watchlists
+
+You can use the following to query, list, and export Carbon Black Response Watchlists.
+
+```
+$ cbinterface response_watchlist -h
+usage: cbinterface response_watchlist [-h] [-l] [-q QUERY_WATCHLISTS] [-json]
+                                      [--watchlist-names-from-stdin]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -l, --list-watchlists
+                        Print all watchlists.
+  -q QUERY_WATCHLISTS, --query-watchlists QUERY_WATCHLISTS
+                        filter watchlists by watchlist query
+  -json, --watchlists-to-json
+                        Convert watchlists to json and print to stdout.
+  --watchlist-names-from-stdin
+                        read a list of watchlist names from stdin to load.
+```
