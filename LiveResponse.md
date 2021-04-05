@@ -507,3 +507,46 @@ Simple command executions on sensors/devices. Check Carbon Black documentation f
 
 `cbinterface lr hostNameGoesHere -e 'command goes here'`
 
+### Live Response Sessions
+
+You can use the `sessions` command to interface directly with CbLR server sessions. This is less handy for the PSC as they didn't implement as much functionality as they did for Response, however, it's still useful.
+
+See direct session commands below and notice this is where you can close a problematic session:
+
+```
+$ cbinterface session -h
+usage: cbinterface session [-h] [-lss LIST_SENSOR_SESSIONS]
+                           [-gsc GET_SESSION_COMMAND_LIST] [-a]
+                           [-g GET_SESSION] [-c CLOSE_SESSION]
+                           [-gcr GET_COMMAND_RESULT] [-f GET_FILE_CONTENT]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -lss LIST_SENSOR_SESSIONS, --list-sensor-sessions LIST_SENSOR_SESSIONS
+                        list all CbLR sessions associated to this sensor ID
+                        (Response only).
+  -gsc GET_SESSION_COMMAND_LIST, --get-session-command-list GET_SESSION_COMMAND_LIST
+                        list commands associated to this session
+  -a, --list-all-sessions
+                        list all CbLR sessions (Response only).
+  -g GET_SESSION, --get-session GET_SESSION
+                        get live response session by id.
+  -c CLOSE_SESSION, --close-session CLOSE_SESSION
+                        close live response session by id.
+  -gcr GET_COMMAND_RESULT, --get-command-result GET_COMMAND_RESULT
+                        get any results for this command.
+  -f GET_FILE_CONTENT, --get-file-content GET_FILE_CONTENT
+                        byte stream any file content to stdout. (use a pipe)
+```
+
+Note, this `session` interface could be moved under the `live-response` command parser, but, it differs from everything in the `live-response` command section as it doesn't require LR session establishment (and doesn't work with a sensor/device).
+
+#### Close a Live Response Session
+
+You can use the following command to force close a problematic live response session:
+
+`cbinterface session -c 'session id here'`
+
+
+
+
