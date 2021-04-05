@@ -31,16 +31,16 @@
         * [Migrations](./Migrations)
       * [Universal Binary Store](./UBS)
     * CB Response Only
-      * [Sensor Queries](./SensorQueries)
-      * [Watchlists](./ResponseWatchlists)
+      * [Sensor Queries](./Response-Only-Functionality#query-sensors-response-only)
+      * [Watchlists](./Response-Only-Functionality#response-watchlists)
   * [How-To & Examples](./User-Guide)
-    * Process Queries
-    * [Process Event Carving](./Architectural-Overview)
+    * Process Analysis & Investigation
     * Live Response
-      * [Collecting Browsing History](./ExLRCollect#browsing-history)
-      * [Remediation Script](./ExScriptedRemediation)
-      * [Collect File](./EngineFactoryObjectInterface)
-      * [Deleting File](./EngineObjectInterface)
-      * [Containing Device](./PersistorFactoryObjectInterface)
-      * [Close LR Session)(./LiveResponse#close-a-live-response-session)
+      * Collect a File
+      * Kill a Process
+      * Collecting Browsing History
+      * Remediation Script
+      * Delete a File
+      * [Containing Device](./LiveResponse#endpoint-containment)
+      * [Close LR Session](./LiveResponse#close-a-live-response-session)
     * Creating Playbooks
