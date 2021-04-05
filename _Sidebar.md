@@ -21,7 +21,7 @@
           * [Put files](./LiveResponse#put-file)
           * [Execute commands](./LiveResponse#execute)
       * Enumerations
-      * Sessions
+      * [Sessions](./LiveResponse#live-response-sessions)
     * CBC PSC Only
       * [Device Queries](./DeviceQueries)
       * [Intel](./Intel)
