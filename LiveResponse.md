@@ -329,9 +329,56 @@ The contnet of remediate.ini file:
 
 ### Endpoint Containment
 
+Under live-response:
+
+```
+  -i, --sensor-isolation-toggle
+                        Sensor hostname/ID to isolation/unisolate (on/off).
+                        (CB Response)
+  -q, --quarantine      Quarantine the devices returned by the query. (PSC)
+  -uq, --un_quarantine  UN-Quarantine the devices returned by the query. (PSC)
+```
+
+#### Response
+
+The following command will "toggle" sensor isolation:
+
+```
+$ cbinterface live-response -i fredLaptop
+2021-04-05 11:55:51 analysis cbinterface.response.cli[1976] INFO searching for sensor...
+2021-04-05 11:55:51 analysis cbinterface.response.sensor[1976] INFO got 1 sensor results.
+2021-04-05 11:55:51 analysis cbinterface.response.cli[1976] INFO sensor 28399:fredLaptop is currently unisolated. Changing state to: isolated
+```
+
 #### PSC
 
-I have a TODO to also add device containment functionality as an option under the live response command. For now, you can find endpoint containment, also called quarantine, functionality under `cbinterface device`:
+The following commands will quarantine and un-quarantine a device:
+
+##### Contain/Quarantine
+
+```
+$ cbinterface live-response -q fredLaptop
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] INFO searching for device...
+2021-04-05 11:53:51 analysis cbinterface.psc.device[1559] INFO got 1 device results.
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] INFO setting quarantine on 1 devices... 👀
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] INFO device 37102362:fredLaptop hasn't checked in for: 4:52:36.695453
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] WARNING device 37102362:fredLaptop appears offline 💤
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] INFO device 37102362:fredLaptop will change quarantine state when it comes online 👌
+2021-04-05 11:53:51 analysis cbinterface.psc.cli[1559] INFO Device 37102362:fredLaptop is set to quarantine.
+```
+
+##### Remove containment/un-quarantine
+
+```
+$ cbinterface live-response -uq fredLaptop
+2021-04-05 11:54:19 analysis cbinterface.psc.cli[1620] INFO searching for device...
+2021-04-05 11:54:19 analysis cbinterface.psc.device[1620] INFO got 1 device results.
+2021-04-05 11:54:19 analysis cbinterface.psc.cli[1620] INFO setting NOT quarantine on 1 devices... 👏
+2021-04-05 11:54:19 analysis cbinterface.psc.cli[1620] WARNING device 37102362:fredLaptop is already set to NOT quarantine.
+2021-04-05 11:54:19 analysis cbinterface.psc.cli[1620] INFO Device 37102362:fredLaptop is set to NOT quarantine.
+```
+
+Additionally, you can find endpoint containment, also called quarantine, functionality under `cbinterface device`:
 
 ```
 $ cbinterface device -h
@@ -349,7 +396,7 @@ optional arguments:
   -uq, --un_quarantine  UN-Quarantine the devices returned by the query.
 ```
 
-##### Containment Examples
+##### More Containment Examples
 
 Note that device queries have different fields from process fields.
 
