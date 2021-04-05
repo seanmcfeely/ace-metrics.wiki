@@ -327,6 +327,110 @@ The contnet of remediate.ini file:
 ;reg2=
 ```
 
+### Endpoint Containment
+
+#### PSC
+
+I have a TODO to also add device containment functionality as an option under the live response command. For now, you can find endpoint containment, also called quarantine, functionality under `cbinterface device`:
+
+```
+$ cbinterface device -h
+usage: cbinterface device [-h] [-nw] [-ad] [-q] [-uq] device_query
+
+positional arguments:
+  device_query          the device query you'd like to execute. 'FIELDS' for
+                        help.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -nw, --no-warnings    Don't warn before printing large query results
+  -ad, --all-details    Print all available process info (all fields).
+  -q, --quarantine      Quarantine the devices returned by the query.
+  -uq, --un_quarantine  UN-Quarantine the devices returned by the query.
+```
+
+##### Containment Examples
+
+Note that device queries have different fields from process fields.
+
+Also note that if a device is offline, it's state will continue to show as NOT quarantined but know that the Carbon Black PSC will put the device into quarantine state as soon as the device comes back online.
+ 
+Just using a value search on a hostname called 'fredLaptop' I can contain the resulting device:
+
+```
+$ cbinterface device 'fredLaptop' -q
+2021-04-05 11:44:51 analysis cbinterface.psc.cli[427] INFO searching psc:acme environment for device query: fredLaptop...
+2021-04-05 11:44:51 analysis cbinterface.psc.device[427] INFO No field specification passed. Use 'FIELDS' for help.
+2021-04-05 11:44:51 analysis cbinterface.psc.device[427] INFO got 1 device results.
+2021-04-05 11:44:51 analysis cbinterface.psc.cli[427] INFO setting quarantine on 1 devices... 👀
+2021-04-05 11:44:52 analysis cbinterface.psc.cli[427] INFO device 37102362:fredLaptop hasn't checked in for: 4:43:37.389856
+2021-04-05 11:44:52 analysis cbinterface.psc.cli[427] WARNING device 37102362:fredLaptop appears offline 💤
+2021-04-05 11:44:52 analysis cbinterface.psc.cli[427] INFO device 37102362:fredLaptop will change quarantine state when it comes online 👌
+
+------------------------- PSC DEVICE RESULTS -------------------------
+
+-------------------------------------------------------------------------------
+	AD Group ID: 27098
+	Current Policy Name: General Policy
+	Deployment Type: ENDPOINT
+	Device ID: 37102362
+	Device Name: fredLaptop
+	Device MAC address: 54edaff03760
+	Device OS: WINDOWS
+	Device OS Version: Windows 10 x64
+	Device Owner ID: 5599607
+	Device Owner Email: fred
+	Device Owner Name: None, None
+	Device Quarantined: False
+	Device Registration Time: 2021-02-17 15:03:18.573000-0500
+	Last Checkin Time: 2021-04-05 07:01:14.748000-0400
+	 ↳ Elapsed Time: 4:43:37.691063 - likely offline 💤
+	Last Reported Event Time: 2021-03-14 16:57:31.703000-0400
+	Last External IP: 87.92.3.14
+	Last Internal IP: 192.168.1.116
+	Last Location: OFFSITE
+	Last Logged In User: fredLaptop\fred
+	Sensor status: REGISTERED
+	Sensor Version: 3.6.0.1979
+
+```
+
+Next, I can un-contain the same device with another query. This time I specify the device ID in my query:
+
+```
+$ cbinterface device 'deviceId:37102362' -u
+2021-04-05 11:46:54 analysis cbinterface.psc.cli[641] INFO searching psc:acme environment for device query: deviceId:37102362...
+2021-04-05 11:46:54 analysis cbinterface.psc.device[641] INFO got 1 device results.
+2021-04-05 11:46:54 analysis cbinterface.psc.cli[641] INFO setting NOT quarantine on 1 devices... 👏
+2021-04-05 11:46:54 analysis cbinterface.psc.cli[641] WARNING device 37102362:fredLaptop is already set to NOT quarantine.
+
+------------------------- PSC DEVICE RESULTS -------------------------
+
+-------------------------------------------------------------------------------
+	AD Group ID: 27098
+	Current Policy Name: General Policy
+	Deployment Type: ENDPOINT
+	Device ID: 37102362
+	Device Name: fredLaptop
+	Device MAC address: 54edaff03760
+	Device OS: WINDOWS
+	Device OS Version: Windows 10 x64
+	Device Owner ID: 5599607
+	Device Owner Email: fred
+	Device Owner Name: None, None
+	Device Quarantined: False
+	Device Registration Time: 2021-02-17 15:03:18.573000-0500
+	Last Checkin Time: 2021-04-05 07:01:14.748000-0400
+	 ↳ Elapsed Time: 4:43:37.691063 - likely offline 💤
+	Last Reported Event Time: 2021-03-14 16:57:31.703000-0400
+	Last External IP: 87.92.3.14
+	Last Internal IP: 192.168.1.116
+	Last Location: OFFSITE
+	Last Logged In User: fredLaptop\fred
+	Sensor status: REGISTERED
+	Sensor Version: 3.6.0.1979
+```
+
 ### General Live Response Commands
 
 Live response commands that don't fall into either the collection or remediation category.
