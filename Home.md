@@ -8,13 +8,11 @@ Please read the [README](https://github.com/ace-ecosystem/cbinterface2/blob/mast
 
 ## Why did I create this tool? XXX
  
- ========================
 If 99% of "alerts" generated are some form of false positive, we must disposition those alerts as fast as humanly possible.
 Intel, Detection, and Response depends upon agility, speed, context, attack coverage.
 Speed.
 Attack Coverage.
 In IDR, It's always the case that an event timeline reveals areas for improvement.
- ==============================
 
 
 ## Who is this tool for?
