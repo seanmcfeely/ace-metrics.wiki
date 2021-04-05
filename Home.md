@@ -2,22 +2,32 @@
 
 `cbinterface` is a command line tool and library for interfacing with Carbon Black environments.
 
-This Wiki documents functionality and includes a How-To Guide for common use cases and problems.
+This Wiki documents functionality and includes some examples in a How-To Guide for common use cases and problems.
 
 Please read the [README](https://github.com/ace-ecosystem/cbinterface2/blob/master/README.md) before proceeding in this wiki.
 
-## Why did I create this tool? XXX
- 
-If 99% of "alerts" generated are some form of false positive, we must disposition those alerts as fast as humanly possible.
-Intel, Detection, and Response depends upon agility, speed, context, attack coverage.
-Speed.
-Attack Coverage.
-In IDR, It's always the case that an event timeline reveals areas for improvement.
-
-
 ## Who is this tool for?
 
-IDR teams using Carbon Black, analysts who are command line first, developers tasked with enabling IDR Analysts.
+IDR teams seeking to maximize the value of their Carbon Black deployment(s), analysts who are command line first, developers tasked with enabling IDR Analysts.
+
+## Why did I create this tool?
+
+I originally built this tool for myself a few years ago when we onboarded one of the first versions of the Carbon Black Response product. I wanted to master the dataset and that meant asking questions of the dataset (searching), and diving into the results (carving and making sense of process events), as fast as possible. This meant NOT using the GUI. The power of the command line enables us to dive, dissect, carve, and automate... and that's what I needed to turn the dataset it into the tip of an agile detection spear.
+
+Now `cbinterface` enable analysts to rapidly ask and answer questions of the Carbon Black dataset, to quickly investigate non-automated correlations, and then automate answers into new correlations that can populate results into their favorite SOAR or SOAR-like detection platform, like the Analysis Correlation Engine. Next, they identify and tune bad detections, as well as, rapidly create new ones.
+
+However, more than that, `cbinterface`:
+
+  * allows for routine Live Response actions to be scripted into playbooks. For example, when a detection is made an event trigger can point to a LR script to perform (ex: collect a file) on an endpoint.
+  * Endpoints to be contained for safe investigations.
+  * Endpoints to be remediated of malicious infections in a scripted manner (which helps defeat watchdog processes and tricky persistent mechanisms).
+  * Help managing intel and detections.
+  * Migrating Response Watchlists to PSC EDR.
+  * and more that this wiki intends to document.
+
+### At a higher level
+
+The endpoint metadata provided by Carbon Black tools provides fantastic visibility into what's happening on organization endpoints. However, you have to make sense of all of the noise and all of the signals to capture the most value, and that value is in the form of capturing attack surface coverage while routinely minimizing false positive signals. Keep in mind that you do not have to look at every alert a platform generates. You should be treat platform alerts like signals and "hunting" those signals programmatically for what you deem is suspicious enough that a human should look at it. You have to decide what is worthy of a human's time, and then call those your "alerts". After you've done that, the postulate remains that 99% of those "alerts" will be some form of false positive. Knowing this, we must enable analysts to disposition (make a determination) about the alerts they look at as fast as humanly possible. Otherwise, coverage of your attack surface will suffer and true positives will get lost in the noise. This is of course where SOAR comes in to help by adding as much context as possible to the alerts humans are looking at. Due to the nature of computers and user behavior, this context can be tricky to capture for endpoint process metadata. For this reason, tools like `cbinterface` allow analysts to "look under the hood" and perform their manual analysis and correlations when an alert raises their suspicions but they're still lacking confidence on the vitality of their suspicions.
 
 ## CLI Navigation
 
