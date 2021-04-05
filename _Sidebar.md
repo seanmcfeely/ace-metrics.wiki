@@ -44,6 +44,6 @@
       * [Containing Device](./LiveResponse#endpoint-containment)
       * [Close LR Session](./LiveResponse#close-a-live-response-session)
     * Creating Playbooks
-    * Response to PSC Migration
+    * [Response to PSC Migration](./User-Guide#migrate-response-watchlists-to-psc-edr-intel)
     * Any Alerts for a host?
     * Tune a Query based PSC Watchlist
