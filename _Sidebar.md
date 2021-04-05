@@ -8,7 +8,7 @@
     * [Time Zone](./Configuration#your-timezone)
   * [Functionality](./Functionality)
     * CB Product Independent
-      * [Process Querying](./ProcessQuering)
+      * [Process Querying](./ProcessQuerying)
       * [Process Investigation](./ProcessInvestigation) 
       * [Live Response](./LiveResponse)
         * [Commands](./LiveResponse#live-respoonse-commands)
