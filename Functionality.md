@@ -6,7 +6,7 @@ Functionality that's dependent on or only works with a certain type of Carbon Bl
 
 Functionality that works independent of configured product:
 
- * [Process Querying](./ProcessQuering)
+ * [Process Querying](./ProcessQuerying)
  * [Process Investigation](./ProcessInvestigation)
  * [Live Response](./LiveResponse)
     * [Collections](./LR-Collections#editing-your-configuration-file)
