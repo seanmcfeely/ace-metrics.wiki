@@ -33,7 +33,7 @@
     * CB Response Only
       * [Sensor Queries](./SensorQueries)
       * [Watchlists](./ResponseWatchlists)
-  * [Examples & Guides](./Examples)
+  * [How-To & Examples](./User-Guide)
     * Process Queries
     * [Process Event Carving](./Architectural-Overview)
     * Live Response
@@ -42,5 +42,5 @@
       * [Collect File](./EngineFactoryObjectInterface)
       * [Deleting File](./EngineObjectInterface)
       * [Containing Device](./PersistorFactoryObjectInterface)
-  * Guides
-    * [Creating Playbooks](./Guide-Playbooks)
+      * [Close LR Session)(./LiveResponse#close-a-live-response-session)
+    * Creating Playbooks
